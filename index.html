@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Paula Sigilai ❤️ My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+  overflow-x: hidden;
+  color: #4b2c2c;
+}
+
+/* Falling roses */
+.petal {
+  position: fixed;
+  top: -20px;
+  font-size: 20px;
+  animation: fall linear infinite;
+  z-index: 0;
+}
+@keyframes fall {
+  to { transform: translateY(120vh) rotate(360deg); }
+}
+
+/* Hearts explosion */
+.heart {
+  position: fixed;
+  font-size: 24px;
+  animation: explode 1.8s ease forwards;
+  z-index: 20;
+}
+@keyframes explode {
+  0% { transform: scale(0) translateY(0); opacity: 1; }
+  100% { transform: scale(1.4) translateY(-120px); opacity: 0; }
+}
+
+/* Layout */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+  animation: fadeIn 2s ease;
+}
+
+h1, h2 {
+  color: #e63946;
+  text-align: center;
+}
+
+p {
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+#typing {
+  font-size: 18px;
+  text-align: center;
+  min-height: 60px;
+}
+
+#countdown {
+  text-align: center;
+  font-size: 18px;
+  color: #6a1b1a;
+}
+
+/* Timeline */
+.timeline {
+  border-left: 3px solid #e63946;
+  padding-left: 15px;
+}
+.timeline div { margin-bottom: 18px; }
+
+/* Buttons */
+button {
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 6px;
+  transition: transform 0.3s;
+}
+button:hover { transform: scale(1.05); }
+
+/* Popups */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+.popup {
+  background: white;
+  width: 90%;
+  max-width: 520px;
+  padding: 25px;
+  border-radius: 22px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h1>Paula Sigilai ❤️</h1>
+    <div id="typing"></div>
+    <div id="countdown"></div>
+  </div>
+
+  <div class="card">
+    <h2>💞 Our Story</h2>
+    <div class="timeline">
+      <div><strong>How we met:</strong> The moment my heart felt at home.</div>
+      <div><strong>Now:</strong> My girlfriend. My peace.</div>
+      <div><strong>Future:</strong> Marriage, family, forever.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🛐 A Prayer for Us</h2>
+    <p>
+      God, thank You for Paula.  
+      Cover her heart with peace, guide our steps with wisdom,
+      and let our love grow in patience, trust, and purpose.
+      Amen 🤍
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>💍 Our Future Together</h2>
+    <p>
+      I promise to love you intentionally, protect your heart,
+      listen, pray, grow, and choose you every day.
+    </p>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <button onclick="openLetter()">💌 Love Letter</button>
+    <button onclick="sayYes()">💖 Will You Be My Valentine?</button>
+    <button onclick="shareWhatsApp()">💬 Share on WhatsApp</button>
+    <p id="savedAnswer"></p>
+  </div>
+
+</div>
+
+<div class="overlay" id="letterOverlay" onclick="closeAll()">
+  <div class="popup" onclick="event.stopPropagation()">
+    <h2>My Love, Paula ❤️</h2>
+    <p>You are safe with me. You are chosen. You are loved.</p>
+    <p>I don't take you for granted — today or ever.</p>
+    <button onclick="closeAll()">Close</button>
+  </div>
+</div>
+
+<script>
+// Typing effect
+const text = "You are my girlfriend, my future wife, and my answered prayer.";
+let i = 0;
+(function type(){
+  if(i < text.length){
+    document.getElementById('typing').innerHTML += text.charAt(i++);
+    setTimeout(type, 80);
+  }
+})();
+
+// Countdown to Valentine's Day
+function updateCountdown(){
+  const now = new Date();
+  const year = now.getMonth() > 1 ? now.getFullYear()+1 : now.getFullYear();
+  const valentine = new Date(`February 14, ${year}`);
+  const days = Math.floor((valentine-now)/(1000*60*60*24));
+  document.getElementById('countdown').innerText = `⏳ ${days} days to Valentine's Day`;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Overlays
+function openLetter(){ 
+  document.getElementById('letterOverlay').style.display="flex"; 
+}
+
+function closeAll(){ 
+  document.getElementById('letterOverlay').style.display = "none";
+}
+
+// YES + save response
+function sayYes(){
+  localStorage.setItem("paulaAnswer","She said YES ❤️");
+  document.getElementById("savedAnswer").innerHTML = "<strong>She said YES ❤️</strong>";
+  explodeHearts();
+}
+
+// Load saved answer
+if(localStorage.getItem("paulaAnswer")){
+  document.getElementById("savedAnswer").innerHTML = "<strong>" + localStorage.getItem("paulaAnswer") + "</strong>";
+}
+
+// Hearts explosion
+function explodeHearts(){
+  for(let i=0;i<25;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.top="60vh";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1800);
+  }
+}
+
+// WhatsApp sharing
+function shareWhatsApp(){
+  const message="Paula ❤️ I made this just for you.\nWill you be my Valentine?\n" + window.location.href;
+  window.open("https://wa.me/?text="+encodeURIComponent(message));
+}
+
+// Falling roses
+for(let i=0;i<30;i++){
+  const petal=document.createElement("div");
+  petal.className="petal";
+  petal.innerHTML="🌹";
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.animationDuration=5+Math.random()*6+"s";
+  document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
